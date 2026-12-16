@@ -161,8 +161,8 @@ Flight-Price-Prediction-and-Booking-Optimization/
 |   |   |-- models.py
 |   |   |-- optimizer.py
 |   |   |-- price_curve.py
-|   |-- data/
-|   |   |-- flight_price.csv
+|   ├── data/                   # Local folder (not included)
+|   |   |-- flight_price.csv # Dataset required for training
 |   |-- train_model.py
 |   |-- requirements.txt
 |   |-- run.bat
@@ -275,11 +275,27 @@ http://localhost:5173
 The project uses historical flight pricing data obtained from
 Kaggle, as documented in the original academic report.
 
-The dataset contains airline information, flight routes, travel
-duration, booking intervals, flight classes, and ticket prices.
+The dataset contains airline information, flight routes,
+travel duration, booking intervals, flight classes,
+and ticket prices.
 
-The exact dataset source URL and redistribution license are
-pending verification.
+### Dataset Availability
+
+The dataset is intentionally excluded from this repository
+because its redistribution license is pending verification.
+
+Before training the machine learning model:
+
+1. Create a folder named `data` inside `flight-optimize-backend`.
+2. Place the required `flight_price.csv` dataset inside it.
+3. Run `python train_model.py` from the backend directory.
+
+The required dataset path is:
+
+`flight-optimize-backend/data/flight_price.csv`
+
+The exact dataset source URL and redistribution license
+are pending verification.
 
 ## Project Documentation
 
