@@ -1,0 +1,18 @@
+/* full css from earlier */ 
+:root {
+  font-family: system-ui, sans-serif;
+  background-color: #0f172a;
+  color: #e5e7eb;
+}
+body { margin:0; }
+.app-container{ max-width:900px;margin:auto;padding:2rem;}
+.card{background:#111827;padding:2rem;border-radius:1rem;}
+.input-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;}
+label{font-size:.8rem;color:#9ca3af;}
+input{width:100%;padding:.5rem;border-radius:.5rem;border:1px solid #374151;background:#020617;color:white;}
+button{margin-top:1rem;padding:.7rem 1.5rem;background:#22c55e;border:none;border-radius:999px;font-weight:bold;cursor:pointer;}
+.results-grid{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+.metric-card{background:#020617;padding:1rem;border-radius:.7rem;}
+.metric-value{font-size:1.6rem;font-weight:bold;}
+table{width:100%;margin-top:1rem;font-size:.85rem;border-collapse:collapse;}
+th,td{padding:.4rem;border-bottom:1px solid #1f2937;}
