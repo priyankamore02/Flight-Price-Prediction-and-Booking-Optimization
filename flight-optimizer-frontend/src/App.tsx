@@ -20,11 +20,11 @@ type OptimizeResponse = {
 };
 
 export default function App() {
-  const [source, setSource] = useState("DEL");
-  const [destination, setDestination] = useState("BOM");
-  const [airline, setAirline] = useState("IndiGo");
-  const [departureDate, setDepartureDate] = useState("2025-12-20");
-  const [maxDaysBefore, setMaxDaysBefore] = useState(60);
+  const [source, setSource] = useState("Delhi");
+const [destination, setDestination] = useState("Mumbai");
+const [airline, setAirline] = useState("Indigo");
+const [departureDate, setDepartureDate] = useState("2025-12-20");
+const [maxDaysBefore, setMaxDaysBefore] = useState(30);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,40 +79,45 @@ export default function App() {
         <form onSubmit={handleSubmit}>
           <div className="input-row">
             <div>
-              <label>
-                Source (IATA)
-                <input
-                  type="text"
-                  value={source}
-                  onChange={(e) => setSource(e.target.value.toUpperCase())}
-                  maxLength={3}
-                  required
-                />
-              </label>
+             <label>
+              Source City
+              <select
+                value={source}
+                onChange={(e) => setSource(e.target.value)}
+                required
+              >
+    <option value="Delhi">Delhi</option>
+  </select>
+</label>
             </div>
             <div>
               <label>
-                Destination (IATA)
-                <input
-                  type="text"
+                Destination City
+                <select
                   value={destination}
-                  onChange={(e) =>
-                    setDestination(e.target.value.toUpperCase())
-                  }
-                  maxLength={3}
+                  onChange={(e) => setDestination(e.target.value)}
                   required
-                />
+                >
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Bangalore">Bangalore</option>
+                </select>
               </label>
             </div>
             <div>
               <label>
                 Airline
-                <input
-                  type="text"
+                <select
                   value={airline}
                   onChange={(e) => setAirline(e.target.value)}
-                  placeholder="Optional"
-                />
+                  required
+                >
+                  <option value="AirAsia">AirAsia</option>
+                  <option value="Air_India">Air India</option>
+                  <option value="GO_FIRST">Go First</option>
+                  <option value="Indigo">IndiGo</option>
+                  <option value="SpiceJet">SpiceJet</option>
+                  <option value="Vistara">Vistara</option>
+                </select>
               </label>
             </div>
             <div>
@@ -132,10 +137,10 @@ export default function App() {
                   type="number"
                   value={maxDaysBefore}
                   onChange={(e) =>
-                    setMaxDaysBefore(Number(e.target.value) || 60)
-                  }
-                  min={10}
-                  max={90}
+                      setMaxDaysBefore(Number(e.target.value) || 30)
+                    }
+                    min={10}
+                    max={49}
                 />
               </label>
             </div>
