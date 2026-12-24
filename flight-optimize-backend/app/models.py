@@ -1,13 +1,16 @@
-from typing import List, Optional, Dict, Any
-from pydantic import BaseModel
+from typing import List, Optional, Dict, Any, Literal
+from pydantic import BaseModel, Field
 
 
 class OptimizeRequest(BaseModel):
-    source: str
-    destination: str
-    airline: Optional[str] = None
+    source: Literal["Delhi"]
+    destination: Literal["Mumbai", "Bangalore"]
+    airline: Literal[
+        "AirAsia", "Air_India", "GO_FIRST",
+        "Indigo", "SpiceJet", "Vistara"
+    ] = "Indigo"
     departure_date: Optional[str] = None
-    max_days: int = 60
+    max_days: int = Field(default=30, ge=10, le=49)
 
 
 class MethodResult(BaseModel):
