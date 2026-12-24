@@ -15,7 +15,7 @@ type OptimizeResponse = {
     destination: string;
     airline?: string | null;
     departure_date?: string | null;
-    max_days_before: number;
+    max_days: number;
   };
 };
 
@@ -47,7 +47,7 @@ export default function App() {
           destination,
           airline,
           departure_date: departureDate,
-          max_days_before: maxDaysBefore,
+          max_days: maxDaysBefore,
         }),
       });
 
@@ -186,7 +186,7 @@ export default function App() {
                 <div className="subtext">
                   Airline: {result.meta.airline || "Any"} <br />
                   Departure: {result.meta.departure_date || "N/A"} <br />
-                  Window: 1–{result.meta.max_days_before} days before
+                  Window: 1–{result.meta.max_days} days before
                 </div>
               </div>
             </div>
